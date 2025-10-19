@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Report Found</title></head><body>
+<h2>Report Found Item</h2>
+<form id="foundForm">
+  <input placeholder="Item name" id="item_name" required><br>
+  <input type="date" id="found_date" required><br>
+  <input placeholder="Location" id="location" required><br>
+  <textarea id="description" placeholder="Description"></textarea><br>
+  <button type="submit">Report</button>
+</form>
+<script>
+const API = 'http://localhost:5000/api/found/report';
+document.getElementById('foundForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const payload = {
+    user_id: 1,
+    item_name: document.getElementById('item_name').value,
+    description: document.getElementById('description').value,
+    found_date: document.getElementById('found_date').value,
+    location: document.getElementById('location').value
+  };
+  const res = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+  const j = await res.json();
+  alert(j.message || JSON.stringify(j));
+});
+</script>
+</body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Claim</title></head><body>
+<h2>Submit Claim</h2>
+<form id="claimForm">
+  <select id="item_type"><option value="lost">Lost</option><option value="found">Found</option></select><br>
+  <input id="item_ref_id" placeholder="Item ID (numeric)" required><br>
+  <textarea id="proof" placeholder="Describe proof (contact, photo id etc)"></textarea><br>
+  <button>Submit Claim</button>
+</form>
+<script>
+document.getElementById('claimForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const payload = {
+    user_id: 1,
+    item_type: document.getElementById('item_type').value,
+    item_ref_id: parseInt(document.getElementById('item_ref_id').value,10),
+    proof: document.getElementById('proof').value
+  };
+  const res = await fetch('http://localhost:5000/api/claims/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const j = await res.json();
+  alert(j.message || JSON.stringify(j));
+});
+</script>
+</body></html>
